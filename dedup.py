@@ -152,9 +152,26 @@ class MoodleParser(HTMLParser):
             self._current_opt_buf.append(data)
 
 
+def _norm_compare(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip().rstrip(".").lower()
+
+
+def option_matches_answer(option: str, answer: str) -> bool:
+    """Igaz, ha a válaszlehetőség megfelel a helyes válasznak (True/Igaz, False/Hamis egyezéssel is)."""
+    if not answer:
+        return False
+    opt_n = _norm_compare(option)
+    ans_n = _norm_compare(answer)
+    if opt_n == ans_n:
+        return True
+    tf_pairs = {("true", "igaz"), ("igaz", "true"), ("false", "hamis"), ("hamis", "false")}
+    return (opt_n, ans_n) in tf_pairs
+
+
 def question_key(question: str) -> str:
-    """Egyedi azonosító kulcs a kérdés szövege alapján."""
-    return hashlib.sha256(question.lower().encode("utf-8")).hexdigest()[:16]
+    """Egyedi azonosító kulcs a normalizált kérdésszöveg alapján."""
+    norm = re.sub(r"\s+", " ", question.replace("`", "")).strip().lower()
+    return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
 
 
 def load_existing_questions(json_path: Path) -> dict[str, dict]:
@@ -173,13 +190,117 @@ def load_existing_questions(json_path: Path) -> dict[str, dict]:
             continue
         key = question_key(qtext)
         if key not in unique:
-            unique[key] = {
+            entry = {
                 "id": item.get("id", len(unique) + 1),
                 "question": qtext,
                 "options": list(item.get("options", [])),
                 "sources": list(item.get("sources", [])),
             }
+            if item.get("answer"):
+                entry["answer"] = str(item["answer"])
+            if item.get("note"):
+                entry["note"] = str(item["note"])
+            unique[key] = entry
     return unique
+
+
+def write_outputs(items: list[dict]) -> None:
+    """Kiírja a kérdésbankot JSON, Markdown és HTML formátumban."""
+    OUT_JSON.write_text(
+        json.dumps({"count": len(items), "questions": items}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    md_lines = [f"# Összegyűjtött egyedi kérdések ({len(items)} db)\n"]
+    html_cards = []
+    labels = ["a", "b", "c", "d", "e", "f"]
+
+    for q in items:
+        answer = q.get("answer", "")
+        note = q.get("note", "")
+        md_lines.append(f"**{q['id']}.** {q['question']}")
+        opt_lis = []
+        for idx, opt in enumerate(q.get("options", [])):
+            prefix = labels[idx] if idx < len(labels) else str(idx + 1)
+            is_correct = option_matches_answer(opt, answer)
+            if is_correct:
+                md_lines.append(f"- {prefix}. **{opt}** **(helyes)**")
+                opt_lis.append(f"<li class='correct-opt'><strong>{prefix}.</strong> {html.escape(opt)}</li>")
+            else:
+                md_lines.append(f"- {prefix}. {opt}")
+                opt_lis.append(f"<li><strong>{prefix}.</strong> {html.escape(opt)}</li>")
+        if answer:
+            md_lines.append(f"> **Helyes válasz:** {answer}")
+        if note:
+            md_lines.append(f"> ⚠️ {note}")
+        md_lines.append("")
+
+        opts_html = f"<ul>{''.join(opt_lis)}</ul>" if opt_lis else ""
+        ans_html = (
+            f"<div class='answer-box'><strong>Helyes válasz:</strong> {html.escape(answer)}</div>"
+            if answer
+            else ""
+        )
+        note_html = f"<div class='note-box'>⚠️ {html.escape(note)}</div>" if note else ""
+        html_cards.append(
+            f"<article class='card'><h3>{q['id']}. kérdés</h3>"
+            f"<p>{html.escape(q['question'])}</p>"
+            f"{opts_html}{ans_html}{note_html}</article>"
+        )
+
+    OUT_MD.write_text("\n".join(md_lines), encoding="utf-8")
+
+    html_doc = f"""<!DOCTYPE html>
+<html lang="hu"><head><meta charset="UTF-8"><title>Egyedi kérdések ({len(items)})</title>
+<style>
+  @page {{ size: A4; margin: 14mm; }}
+  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.45; color: #111827; max-width: 960px; margin: 0 auto; padding: 16px; }}
+  .toolbar {{ display: flex; gap: 10px; align-items: center; flex-wrap: wrap; position: sticky; top: 0; background: #ffffff; padding: 10px 0; border-bottom: 1px solid #e5e7eb; margin-bottom: 14px; z-index: 10; }}
+  .toolbar input {{ flex: 1; min-width: 220px; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }}
+  .toolbar button {{ padding: 8px 12px; border: 1px solid #162a4d; background: #162a4d; color: #ffffff; border-radius: 6px; cursor: pointer; font-size: 14px; }}
+  .toolbar button:hover {{ background: #1f3b6d; }}
+  .card {{ border: 1px solid #d1d5db; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; break-inside: avoid; }}
+  h3 {{ margin: 0 0 4px; color: #162a4d; font-size: 11pt; }}
+  p {{ margin: 0 0 6px; font-weight: 500; }}
+  ul {{ margin: 0; padding-left: 18px; }}
+  li.correct-opt {{ background: #dcfce7; color: #14532d; font-weight: 600; border-radius: 4px; padding: 1px 4px; }}
+  .answer-box {{ margin-top: 6px; padding: 5px 8px; background: #ecfdf5; border-left: 3px solid #10b981; color: #065f46; border-radius: 4px; font-size: 0.95em; }}
+  .note-box {{ margin-top: 6px; padding: 5px 8px; background: #fffbeb; border-left: 3px solid #f59e0b; color: #92400e; border-radius: 4px; font-size: 0.9em; }}
+  body.hide-answers .answer-box, body.hide-answers .note-box {{ display: none; }}
+  body.hide-answers li.correct-opt {{ background: transparent; color: inherit; font-weight: normal; padding: 0; }}
+  @media print {{ .toolbar {{ display: none; }} body {{ max-width: none; padding: 0; }} }}
+</style></head>
+<body>
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Keresés kérdésben vagy válaszban..." aria-label="Keresés">
+  <button id="toggle-answers" type="button">Válaszok elrejtése</button>
+  <span id="visible-count">{len(items)} / {len(items)} kérdés</span>
+</div>
+<h1>Összegyűjtött egyedi kérdések ({len(items)} db)</h1>
+{''.join(html_cards)}
+<script>
+  const searchInput = document.getElementById('search');
+  const toggleBtn = document.getElementById('toggle-answers');
+  const countSpan = document.getElementById('visible-count');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const total = cards.length;
+  searchInput.addEventListener('input', () => {{
+    const q = searchInput.value.trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {{
+      const match = !q || c.textContent.toLowerCase().includes(q);
+      c.style.display = match ? '' : 'none';
+      if (match) shown++;
+    }}
+    countSpan.textContent = shown + ' / ' + total + ' kérdés';
+  }});
+  toggleBtn.addEventListener('click', () => {{
+    const hidden = document.body.classList.toggle('hide-answers');
+    toggleBtn.textContent = hidden ? 'Válaszok mutatása' : 'Válaszok elrejtése';
+  }});
+</script>
+</body></html>"""
+    OUT_HTML.write_text(html_doc, encoding="utf-8")
 
 
 def main() -> None:
@@ -217,55 +338,21 @@ def main() -> None:
                 }
                 next_id += 1
             else:
+                if not unique[key]["options"] and item["options"]:
+                    unique[key]["options"] = item["options"]
                 if path.name not in unique[key]["sources"]:
                     unique[key]["sources"].append(path.name)
 
     items = list(unique.values())
     new_added = len(items) - existing_count
 
-    OUT_JSON.write_text(
-        json.dumps({"count": len(items), "questions": items}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    write_outputs(items)
 
-    md_lines = [f"# Összegyűjtött egyedi kérdések ({len(items)} db)\n"]
-    html_cards = []
-    labels = ["a", "b", "c", "d", "e", "f"]
-
-    for q in items:
-        md_lines.append(f"**{q['id']}.** {q['question']}")
-        opt_lis = []
-        for idx, opt in enumerate(q["options"]):
-            prefix = labels[idx] if idx < len(labels) else str(idx + 1)
-            md_lines.append(f"- {prefix}. {opt}")
-            opt_lis.append(f"<li><strong>{prefix}.</strong> {html.escape(opt)}</li>")
-        md_lines.append("")
-        html_cards.append(
-            f"<article class='card'><h3>{q['id']}. kérdés</h3>"
-            f"<p>{html.escape(q['question'])}</p>"
-            f"<ul>{''.join(opt_lis)}</ul></article>"
-        )
-
-    OUT_MD.write_text("\n".join(md_lines), encoding="utf-8")
-
-    html_doc = f"""<!DOCTYPE html>
-<html lang="hu"><head><meta charset="UTF-8"><title>Egyedi kérdések ({len(items)})</title>
-<style>
-  @page {{ size: A4; margin: 14mm; }}
-  body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.45; color: #111827; }}
-  .card {{ border: 1px solid #d1d5db; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; break-inside: avoid; }}
-  h3 {{ margin: 0 0 4px; color: #162a4d; font-size: 11pt; }}
-  p {{ margin: 0 0 6px; font-weight: 500; }}
-  ul {{ margin: 0; padding-left: 18px; }}
-</style></head>
-<body><h1>Összegyűjtött egyedi kérdések ({len(items)} db)</h1>{''.join(html_cards)}</body></html>"""
-    OUT_HTML.write_text(html_doc, encoding="utf-8")
-
-    pct_650 = round(len(items) / 650 * 100, 1)
+    pct_600 = round(len(items) / 600 * 100, 1)
     print(f"Feldolgozott HTML fájlok: {len(html_files)} db")
     print(f"Fájlokban talált kérdés:  {total_seen} db")
     print(f"Újonnan hozzáadott:       {new_added} db")
-    print(f"Összes egyedi kérdés:     {len(items)} db (~{pct_650}% a 650-es bankból)")
+    print(f"Összes egyedi kérdés:     {len(items)} db (~{pct_600}% a 600-as bankból)")
     print(f"Kimenetek:\n  - {OUT_MD}\n  - {OUT_HTML}\n  - {OUT_JSON}")
 
 
