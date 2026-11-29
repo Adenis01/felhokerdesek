@@ -2262,9 +2262,17 @@
 > **Helyes válasz:** Mert a snapshot hatókörét, konzisztenciáját, megőrzését és visszaállíthatóságát is vizsgálni kell.
 
 **329.** Application Insightsban sikeres HTTP-válasz látszik, de a jelentkezés nem rögzült. Az adatbázis saját naplói nincsenek begyűjtve. Mi indokolt?
+- a. Az Application Insights automatikusan tartalmazza az adatbázis minden belső eseményét.
+- b. **Az üzleti mentést külön ellenőrizzük, a kérésfüggőséget vizsgáljuk, és tisztázzuk a hiányzó platformadatokat.** **(helyes)**
+- c. A hiányzó adatbázisnapló bizonyítja, hogy nem történt adatbázisművelet.
+- d. A HTTP-siker alapján a mentést bizonyítottnak tekintjük.
 > **Helyes válasz:** Az üzleti mentést külön ellenőrizzük, a kérésfüggőséget vizsgáljuk, és tisztázzuk a hiányzó platformadatokat.
 
 **330.** Egy adatplatformhoz megfelelő jogosultságok tartoznak, de egy korábbi hozzáférési eseményt nem lehet rekonstruálni. Melyik kontrollterület hiányossága merül fel közvetlenül?
+- a. Partíciótervezés.
+- b. **Auditnaplózás.** **(helyes)**
+- c. Tranzakciós atomicity.
+- d. Cache-élettartam.
 > **Helyes válasz:** Auditnaplózás.
 
 **331.** Miért hasznos a Kubernetes Service, ha egy alkalmazás podjai lecserélődhetnek?
@@ -2277,12 +2285,20 @@
 > **Helyes válasz:** A privát DNS-t.
 
 **334.** Egy termékadatot az adatbázisban módosítottak, de a cache invalidálása sikertelen volt. Az olvasók még a régi értéket kapják. Melyik állítás helyes?
+- a. **Az adatbázis helyes állapota mellett is maradhat elavult cache-másolat.** **(helyes)**
+- b. A probléma kizárólag a relációs séma hiányából eredhet.
+- c. A cache hit bizonyítja, hogy az adatbázis-módosítás sikertelen volt.
+- d. A managed cache automatikusan visszavonja az adatbázis-módosítást.
 > **Helyes válasz:** Az adatbázis helyes állapota mellett is maradhat elavult cache-másolat.
 
 **335.** Melyik állítás választja el helyesen a három terület szerepét?
 > **Helyes válasz:** A governance működési keretet ad, a security kockázatot csökkent, a compliance követelmények teljesítését és bizonyíthatóságát vizsgálja.
 
 **336.** Miért nem egyenértékű két megoldás pusztán az alacsonyabb ár alapján?
+- a. A költségoptimalizálásnál a szolgáltatási cél nem vizsgálandó.
+- b. **Azonos működési, teljesítmény- és megbízhatósági követelmény mellett kell összevetni őket.** **(helyes)**
+- c. Az olcsóbb megoldás automatikusan azonos szolgáltatási szintet ad.
+- d. A redundancia kizárólag pénzügyi tétel, nem működési követelmény.
 > **Helyes válasz:** Azonos működési, teljesítmény- és megbízhatósági követelmény mellett kell összevetni őket.
 
 **337.** Miért nem választható tárolási modell kizárólag a fájl típusa alapján?
@@ -2295,6 +2311,10 @@
 > **Helyes válasz:** Load balancing.
 
 **340.** Melyik policy határozza meg, hogy ki vagy mi veheti fel az IAM Role-t?
+- a. Retention policy
+- b. Cost policy
+- c. Naming policy
+- d. **Trust policy** **(helyes)**
 > **Helyes válasz:** Trust policy.
 
 **341.** Egy immutability szabállyal védett objektumra lifecycle-törlést is konfiguráltak. Mit kell ellenőrizni?
@@ -2312,30 +2332,54 @@
 > **Helyes válasz:** Az API percenként mért hibaaránya.
 
 **345.** Melyik Azure-elem kapcsolódik a webes kérések alkalmazási szintű irányításához?
+- a. VNet-peering.
+- b. NAT Gateway.
+- c. **Application Gateway.** **(helyes)**
+- d. NSG.
 > **Helyes válasz:** Application Gateway.
 
 **346.** Miért nem szűnik meg az ügyfél biztonsági felelőssége SaaS használatakor?
+- a. A SaaS minden környezetben on-premises
+- b. A szolgáltató nem kezel infrastruktúrát
+- c. A SaaS nem használ identitásokat
+- d. **A felhasználók, hozzáférések, adatok és saját konfiguráció továbbra is ügyfélfeladat lehet** **(helyes)**
 > **Helyes válasz:** A felhasználók, hozzáférések, adatok és saját konfiguráció továbbra is ügyfélfeladat lehet.
 
 **347.** Egy globális lifecycle-szabály a jogszabály szerint megőrzendő objektumokat is törölné. Mi volt a tervezési hiba?
 > **Helyes válasz:** A lifecycle hatóköre nem követte az adatkör megőrzési követelményeit.
 
 **348.** Melyik kifejezés írja le azt, hogy az adatok mely országban vagy földrajzi területen tárolhatók és dolgozhatók fel?
+- a. Resource ID
+- b. Vendor lock-in
+- c. **Adatrezidencia** **(helyes)**
+- d. Availability Zone ID
 > **Helyes válasz:** Adatrezidencia.
 
 **349.** Miért érdemes a hálózati címtartományt a későbbi összekapcsolásokra tekintettel megválasztani?
+- a. A subnetek később nem tartalmazhatnak erőforrást.
+- b. A DNS kizárólag azonos tartományokkal működik.
+- c. **Az átfedő tartományok nehezíthetik a hálózatközi kommunikációt.** **(helyes)**
+- d. A CIDR automatikusan titkosít.
 > **Helyes válasz:** Az átfedő tartományok nehezíthetik a hálózatközi kommunikációt.
 
 **350.** Egy alkalmazás három zónában fut. Egy zóna kiesésekor a megmaradó alkalmazáspéldányok elegendő kapacitással rendelkeznek, de a közös adatbázis nem érhető el. A DR-próba során a rendszer másik régióban helyreállítható, de ez két órát igényel. Az üzlet legfeljebb 15 perc kiesést fogad el zónahibánál. Mi a legfontosabb tervezési hiányosság?
 > **Helyes válasz:** Az adatréteg zónaszintű védelme nem teljesíti az üzleti kiesési toleranciát.
 
 **351.** Egy távoli storage-másolat olvasható, de új adatok nem írhatók bele. Milyen működési állapotról van szó?
+- a. **Részleges, csak olvasási üzleti működésről** **(helyes)**
+- b. Teljes aktív-aktív működésről
+- c. Automatikus adatvesztésről
+- d. Korlátlan írási rendelkezésre állásról
 > **Helyes válasz:** Részleges, csak olvasási üzleti működésről.
 
 **352.** Mit módosít közvetlenül a step-up Authentication?
 > **Helyes válasz:** Az identitásbizonyítás megkövetelt assurance-szintjét.
 
 **353.** Melyik állítás jellemzi a community cloud modellt?
+- a. Kizárólag egyetlen magánszemély használja
+- b. Mindig több public szolgáltatót kapcsol össze
+- c. Bárki számára nyilvános ügyféladatokat biztosít
+- d. **Közös követelményekkel rendelkező szervezetek közössége használja** **(helyes)**
 > **Helyes válasz:** Közös követelményekkel rendelkező szervezetek közössége használja.
 
 **354.** Egy pénzügyi alkalmazásnak európai adatrezidenciát, egyetlen zóna kiesésével szembeni működést és teljes régióhiba utáni helyreállíthatóságot kell biztosítania. Az első régió támogatja a szükséges szolgáltatást és a többzónás konfigurációt. Másodlagos régió még nincs kijelölve. Melyik további elem szükséges a teljes követelményrendszer teljesítéséhez?
@@ -2354,12 +2398,24 @@
 > **Helyes válasz:** Mert a VM saját guest kernelt futtathat, a hagyományos container pedig a host kernelének szolgáltatásaira épül.
 
 **359.** Egy alkalmazásnál az egyik VM kiesésekor a másik példány átveszi a forgalmat, de az átállás alatt rövid megszakítás jelentkezik. Melyik fogalom írja le legjobban a kialakítást?
+- a. Garantáltan megszakításmentes Fault Tolerance.
+- b. Kizárólag Backup and Restore.
+- c. Hosszú távú adatarchiválás.
+- d. **Failoverrel működő High Availability.** **(helyes)**
 > **Helyes válasz:** Failoverrel működő High Availability.
 
 **360.** Egy adatbázist elérő alkalmazásnak csak olvasásra van szüksége, de módosítási és törlési jogosultságot is kapott. Melyik célzott változtatás indokolt?
+- a. **A jogosultságok szűkítése a szükséges műveletekre.** **(helyes)**
+- b. Nagyobb adatbázis-kapacitás biztosítása.
+- c. Hosszabb auditnapló-megőrzés, a jogosultságok változatlanul hagyásával.
+- d. Rövidebb cache-TTL beállítása.
 > **Helyes válasz:** A jogosultságok szűkítése a szükséges műveletekre.
 
 **361.** Miért nem tekinthető az edge helyszín automatikusan teljes cloud régiónak?
+- a. Mert az edge helyszín minden esetben az ügyfél saját adatközpontja.
+- b. **Mert az edge helyszín általában korlátozottabb szolgáltatáskészlettel és kapacitással rendelkezik, és gyakran egy szülő régióhoz kapcsolódik.** **(helyes)**
+- c. Mert edge helyszínen semmilyen adatfeldolgozás nem végezhető.
+- d. Mert az edge helyszín kizárólag számlázási kedvezményt jelent.
 > **Helyes válasz:** Mert az edge helyszín általában korlátozottabb szolgáltatáskészlettel és kapacitással rendelkezik, és gyakran egy szülő régióhoz kapcsolódik.
 
 **362.** Mit fejez ki a serverless elnevezés az előadásban bemutatott függvényfuttatásnál?
@@ -2369,6 +2425,10 @@
 > **Helyes válasz:** Virtuális lemezt vagy blokkeszközt.
 
 **364.** Egy DR-próbán az alkalmazás 40 perc alatt helyreáll. Az RTO-cél 30 perc, az RPO-cél 20 perc, a tényleges adatvesztés 10 perc. Melyik értékelés helyes?
+- a. Mindkét cél teljesült.
+- b. Az RTO teljesült, az RPO nem.
+- c. **Az RPO teljesült, az RTO nem.** **(helyes)**
+- d. Egyik cél sem teljesült.
 > **Helyes válasz:** Az RPO teljesült, az RTO nem.
 
 **365.** Egy portál eredeti dokumentumokat, előnézeteket és közös sablonokat kezel. Az eredeti dokumentum nem állítható elő újra, az előnézet igen, a sablonokat több alkalmazás használja. Melyik megközelítés a legindokoltabb?
@@ -2418,6 +2478,10 @@
 > **Helyes válasz:** Mert az elérési pont scope-ja, az erőforrás működési scope-ja, valamint az adatok tárolási és feldolgozási helye eltérhet egymástól.
 
 **379.** Egy vállalat olyan helyi rendszert működtet, amely internetkapcsolat nélkül is elérhető kell maradjon. Melyik megállapítás helyes?
+- a. A SaaS automatikusan megoldja a követelményt
+- b. A rendszerhez nincs szükség infrastruktúrára
+- c. **Az on-premises komponens indokolt lehet** **(helyes)**
+- d. Mindenképpen public cloudra kell váltani
 > **Helyes válasz:** Az on-premises komponens indokolt lehet.
 
 **380.** Mi a runbook elsődleges szerepe?
@@ -2439,6 +2503,10 @@
 > **Helyes válasz:** A csak olvasási szekunder nem biztosítja a teljes üzleti működést.
 
 **386.** Stabil alapigény és bizonytalan tesztterhelés mellett vállalásalapú kedvezményt vizsgálsz. Mire alapoznád a műszaki értékelést?
+- a. A tesztterhelés automatikus állandónak tekintésére.
+- b. Kizárólag a legnagyobb kedvezmény ígéretére.
+- c. A teljes jelenlegi kapacitás változatlan lekötésére használatvizsgálat nélkül.
+- d. **A bizonyítható alapigényre, előrejelzésre és konstrukciós feltételekre.** **(helyes)**
 > **Helyes válasz:** A bizonyítható alapigényre, előrejelzésre és konstrukciós feltételekre.
 
 **387.** Miért nem következik a terheléselosztó egészséges céljaiból a teljes szolgáltatás egészsége?
@@ -2466,6 +2534,10 @@
 > **Helyes válasz:** A központi elrendezés önmagában nem garantálja a spoke-ok közötti forgalomtovábbítást.
 
 **395.** Egy vállalat minden workloadját több szolgáltatónál szeretné párhuzamosan futtatni pusztán a lock-in elkerülésére. Melyik kockázatot kell leginkább mérlegelnie?
+- a. **A többlet architekturális és üzemeltetési összetettséget** **(helyes)**
+- b. A measured service hiányát
+- c. A fizikai infrastruktúra megszűnését
+- d. A felhasználói felelősség eltűnését
 > **Helyes válasz:** A többlet architekturális és üzemeltetési összetettséget.
 
 **396.** Egy tárolási eseménynek függvénykódot kell indítania. Melyik beállítás kapcsolja össze közvetlenül az eseményt a végrehajtással?
@@ -2481,6 +2553,10 @@
 > **Helyes válasz:** IOPS.
 
 **400.** Több elkülönített alkalmazáshálózat közös DNS- és hibrid kapcsolati szolgáltatást használna. Melyik topológiát érdemes mérlegelni?
+- a. **Hub–spoke mintát.** **(helyes)**
+- b. Egyetlen közös Security Groupot minden platformon.
+- c. Minden adatbázis közvetlen publikálását.
+- d. A címtartományok szándékos átfedését.
 > **Helyes válasz:** Hub–spoke mintát.
 
 **401.** Melyik meghatározás írja le legpontosabban az AWS PrivateLink és a VPC-peering eltérő célját?
@@ -2490,12 +2566,20 @@
 > **Helyes válasz:** Korábbi használható adatállapot visszaállítása.
 
 **403.** Egy privát alkalmazás NAT-on keresztül kifelé kér adatot. Miért nem azonos a visszaérkező válasz egy tetszőleges új, kívülről kezdeményezett kapcsolattal?
+- a. Mert a válasz mindig új publikus szervert hoz létre.
+- b. Mert a kifelé indított kérésre nem érkezhet válasz.
+- c. Mert a NAT minden bejövő portot megnyit.
+- d. **Mert a válasz a kifelé indított kapcsolathoz tartozik, míg az új bejövő kapcsolat külön elérési döntés.** **(helyes)**
 > **Helyes válasz:** Mert a válasz a kifelé indított kapcsolathoz tartozik, míg az új bejövő kapcsolat külön elérési döntés.
 
 **404.** A konténerimage-ek tárolásának és terjesztésének helyét melyik fogalom nevezi meg?
 > **Helyes válasz:** Registry.
 
 **405.** Egy vállalat a földrajzilag legközelebbi régiót tervezi használni. A vállalati telephelyről végzett mérések azonban egy távolabbi, szintén megfelelő régiónál alacsonyabb késleltetést mutatnak. Melyik döntés követi az előadásban bemutatott modellt?
+- a. A távolabbi régió automatikus kizárása.
+- b. **A mért latency figyelembevétele a többi követelménnyel együtt.** **(helyes)**
+- c. A legközelebbi régió automatikus kiválasztása.
+- d. A hálózati teljesítmény figyelmen kívül hagyása.
 > **Helyes válasz:** A mért latency figyelembevétele a többi követelménnyel együtt.
 
 **406.** Egy tranzakció több módosítást fog össze, miközben más tranzakciók is futnak. Melyik fogalompár különíti el helyesen a részleges véglegesítés és a párhuzamos láthatóság kérdését?
@@ -2527,6 +2611,10 @@
 > **Helyes válasz:** Igaz.
 
 **414.** Mit jelöl a kvóta a bemutatott kapacitáskezelési összefüggésben?
+- a. **Az engedélyezett fogyasztás határát** **(helyes)**
+- b. A szolgáltatás minden időpontban szabad fizikai kapacitását
+- c. Az alkalmazás indulásának maximális idejét
+- d. A már működő alkalmazáspéldányok garantált számát
 > **Helyes válasz:** Az engedélyezett fogyasztás határát.
 
 **415.** Egy vállalat kiszámíthatóbb cloudköltséget akar változó terhelés mellett. Melyik intézkedéscsomag a legteljesebb?
@@ -2536,6 +2624,10 @@
 > **Helyes válasz:** A telepítendő image konkrét digestjének rögzítése és használata.
 
 **417.** Egy éles tartalék példány átlagos terhelése alacsony. Milyen döntés indokolt?
+- a. A tartalék automatikus pazarlásnak minősítése.
+- b. Azonnali törlés az átlagos CPU alapján.
+- c. A monitoring leállítása a tartalék példányon.
+- d. **A kiesési, csúcsterhelési és helyreállítási igény vizsgálata a csökkentés előtt.** **(helyes)**
 > **Helyes válasz:** A kiesési, csúcsterhelési és helyreállítási igény vizsgálata a csökkentés előtt.
 
 **418.** Egy meglévő rekord mezőértékét kell módosítani. Melyik SQL-művelet kapcsolódik ehhez?
@@ -2569,21 +2661,37 @@
 > **Helyes válasz:** Mert a szolgáltató kiválasztása a platform általános alkalmasságát, a régióválasztás pedig a földrajzi, szolgáltatási és rezilienciafeltételeket határozza meg.
 
 **428.** Egy másik AWS account principalja rendelkezik forrásoldali Allow szabállyal, de a céloldalon nincs megfelelő trust vagy resource-based engedély. Mi várható?
+- a. **A hozzáférés megtagadható** **(helyes)**
+- b. Automatikus teljes hozzáférés
+- c. A principal root userré válik
+- d. Az erőforrás automatikusan más régióba kerül
 > **Helyes válasz:** A hozzáférés megtagadható.
 
 **429.** Miért nem helyes a teljes Cosmos DB szolgáltatáscsaládot a DynamoDB egyetlen funkciójához mérni?
 > **Helyes válasz:** Mert eltérő vizsgálati hatókörök torzíthatják a közös dimenziók szerinti összevetést.
 
 **430.** Miért lehet indokolt külön queue-t használni egy pub/sub előfizetés mögött?
+- a. **Mert az eseményterjesztés mellett az adott fogyasztói ág terhelését is kezelni kellhet.** **(helyes)**
+- b. Mert a queue minden előfizetőnek közös feldolgozási állapotot biztosít.
+- c. Mert a queue megszünteti az előfizetők közötti funkcionális különbséget.
+- d. Mert így a topic automatikusan adatbázisként működik.
 > **Helyes válasz:** Mert az eseményterjesztés mellett az adott fogyasztói ág terhelését is kezelni kellhet.
 
 **431.** Miért kell a HA-tervezés során a megmaradó kapacitást is vizsgálni?
+- a. Mert minden alkalmazáspéldánynak mindig azonos terhelést kell kapnia.
+- b. Mert a HA kizárólag a virtuális gépek számától függ.
+- c. **Mert a működő példányoknak kiesés után is ki kell szolgálniuk a szükséges terhelést.** **(helyes)**
+- d. Mert a mentési kapacitás automatikusan alkalmazáskapacitássá alakítható.
 > **Helyes válasz:** Mert a működő példányoknak kiesés után is ki kell szolgálniuk a szükséges terhelést.
 
 **432.** Egy alkalmazás régióközi failover után működik, de a visszatéréshez nincs ellenőrzött eljárás. Melyik képesség hiányossága merül fel?
 > **Helyes válasz:** Failback.
 
 **433.** Egy alkalmazás közös Windows fájlútvonalat igényel. Melyik feltételt kell elsőként ellenőrizni egy cloud file szolgáltatásnál?
+- a. A block volume IOPS-át
+- b. **Az SMB-támogatást és a klienskompatibilitást** **(helyes)**
+- c. A Glacier restore-időt
+- d. Az object lifecycle-szabályokat
 > **Helyes válasz:** Az SMB-támogatást és a klienskompatibilitást.
 
 **434.** Egy alkalmazás API-val, kulcs alapján szeretne képeket lekérni. Melyik modell a megfelelő jelölt?
@@ -2599,12 +2707,20 @@
 > **Helyes válasz:** AWS account.
 
 **438.** Mit jelent az ephemeral compute a tananyagban?
+- a. Minden konténerben lévő adat szükségszerűen törlendő.
+- b. **A futtató példány nem az üzleti adatok egyetlen tartós megőrzési helye.** **(helyes)**
+- c. A futtató példány soha nem használ üzleti adatot.
+- d. Az alkalmazásnak nem lehet tartós állapota.
 > **Helyes válasz:** A futtató példány nem az üzleti adatok egyetlen tartós megőrzési helye.
 
 **439.** Melyik AWS-elem adja a cloud-erőforrások logikai hálózati keretét?
 > **Helyes válasz:** VPC.
 
 **440.** Melyik állítás jellemzi helyesen a klasszikus inkrementális mentési modellt?
+- a. Minden mentés a kijelölt adathalmaz egészét tartalmazza.
+- b. A mentés folyamatosan működő tartalék adatbázist biztosít.
+- c. **A mentés az előző mentés óta történt változásokat rögzíti.** **(helyes)**
+- d. Minden mentés az utolsó teljes mentés óta történt változásokat tartalmazza.
 > **Helyes válasz:** A mentés az előző mentés óta történt változásokat rögzíti.
 
 **441.** Mit ír le elsődlegesen a telepítési modell?
@@ -2626,6 +2742,10 @@
 > **Helyes válasz:** Mert az SCP a megengedhető műveletek felső határát korlátozza, a tényleges engedélyt accounton belül is biztosítani kell.
 
 **447.** Egy konténeres API cserélhető replikákkal működik, a tartós állapot külső tárolóban van. Több replika indítása után a közös adatforrás korlátozza az átbocsátást. Melyik értelmezés helyes?
+- a. A több replika miatt a közös adatforrás már nem függőség.
+- b. A külső állapottárolás garantálja a korlátlan horizontális skálázást.
+- c. **Az állapot életciklusa megfelelően elválhat a compute-tól, de a közös függőség kapacitása továbbra is korlát lehet.** **(helyes)**
+- d. A replika cserélhetősége automatikusan bővíti az adatforrást.
 > **Helyes válasz:** Az állapot életciklusa megfelelően elválhat a compute-tól, de a közös függőség kapacitása továbbra is korlát lehet.
 
 **448.** Egy portál költsége nő, de a mentési sikeresség és üzleti forgalom is változik. Milyen értékelés kapcsolja össze az előadás nézőpontjait?
@@ -2647,6 +2767,10 @@
 > **Helyes válasz:** 80 művelet.
 
 **454.** Miért nem elegendő az API-platformok közös gateway-szerepe a teljes szolgáltatási megfeleltetéshez?
+- a. Mert az összehasonlítás csak az API-k elnevezése alapján végezhető el.
+- b. Mert minden gateway azonos management plane-t és developer portalt biztosít.
+- c. Mert a közös gateway-szerep kizárja az API-k publikálását.
+- d. **Mert az életciklus-, policy-, hálózati és backend-integrációs követelmények eltérő képességeket igényelhetnek.** **(helyes)**
 > **Helyes válasz:** Mert az életciklus-, policy-, hálózati és backend-integrációs követelmények eltérő képességeket igényelhetnek.
 
 **455.** Miért nem válik minden saját virtualizált adatközpont private clouddá?
@@ -2674,6 +2798,10 @@
 > **Helyes válasz:** A limitek ellenőrzése, szükséges kvótaemelés és alternatív kapacitási terv kialakítása.
 
 **463.** Melyik állítás írja le helyesen a latency és throughput különbségét?
+- a. **A latency a művelet várakozási ideje, a throughput az időegység alatt átvitt adatmennyiség** **(helyes)**
+- b. A két fogalom minden workloadnál azonos értéket ad
+- c. A latency redundancia, a throughput titkosítás
+- d. Mindkettő kizárólag kapacitást jelent
 > **Helyes válasz:** A latency a művelet várakozási ideje, a throughput az időegység alatt átvitt adatmennyiség.
 
 **464.** A kliens a helyes privát címre oldja fel a szolgáltatás nevét, az útvonal is megfelelő, de a célport tiltott. Hol kell célzottan javítani?
@@ -2695,9 +2823,17 @@
 > **Helyes válasz:** Availability Zone.
 
 **470.** Egy vállalat több DR-stratégiát hasonlít össze. A legfontosabb üzleti szempont az alacsony RTO, de a folyamatos erőforrásköltség is korlátozott. Mi a helyes döntési megközelítés?
+- a. **A célértékeket, készen tartott kapacitást, aktiválási munkát és költséget együtt kell értékelni.** **(helyes)**
+- b. A DR-modellt kizárólag a rendelkezésre álló régiók száma határozza meg.
+- c. Mindig a legolcsóbb mentési modellt kell választani.
+- d. Mindig teljes kapacitású Active-Active modellt kell alkalmazni.
 > **Helyes válasz:** A célértékeket, készen tartott kapacitást, aktiválási munkát és költséget együtt kell értékelni.
 
 **471.** Miért kell egy multi-region DR-tervben az alkalmazási függőségeket a célrégióban is vizsgálni?
+- a. Mert a DR-terv kizárólag virtuális gépek indításából állhat.
+- b. Mert a függőségek csak a mentési retentiont befolyásolják.
+- c. **Mert a replikált adatok önmagukban nem biztosítják az alkalmazás működőképességét.** **(helyes)**
+- d. Mert a másodlagos régió nem használhat hálózati szolgáltatásokat.
 > **Helyes válasz:** Mert a replikált adatok önmagukban nem biztosítják az alkalmazás működőképességét.
 
 **472.** Miért alkalmaz több védelmi réteget a Defense in Depth?
@@ -2710,12 +2846,20 @@
 > **Helyes válasz:** A megőrzési igényt és a megmaradó tárolás költségét.
 
 **475.** Miért nem elegendő egy identity-based Allow szabály önálló vizsgálata?
+- a. Mert az Allow mindig automatikusan explicit Denyra változik
+- b. Mert kizárólag a resource neve határozza meg a hozzáférést
+- c. Mert identity-based policy nem tartalmazhat Permissiont
+- d. **Mert az összes alkalmazandó policy-t és korlátozást, köztük az explicit Deny szabályokat is értékelni kell** **(helyes)**
 > **Helyes válasz:** Mert az összes alkalmazandó policy-t és korlátozást, köztük az explicit Deny szabályokat is értékelni kell.
 
 **476.** Új példány indul, és erről bejegyzés készül; szolgáltatási zavar nem ismert. Mi a legpontosabb besorolás?
 > **Helyes válasz:** Megfigyelt esemény.
 
 **477.** Miért csökkenhet a PaaS használatakor az infrastruktúra-üzemeltetési teher?
+- a. Az ügyfél minden biztonsági felelőssége megszűnik
+- b. Az ügyfél alkalmazáskódja megszűnik
+- c. A szolgáltatás nem használ infrastruktúrát
+- d. **A szolgáltató az operációs rendszert és a futtatási platformot is kezeli** **(helyes)**
 > **Helyes válasz:** A szolgáltató az operációs rendszert és a futtatási platformot is kezeli.
 
 **478.** Melyik állítás írja le helyesen a snapshot és a független backup közötti védelmi különbséget?
@@ -2806,6 +2950,10 @@
 > **Helyes válasz:** Gráfmodell.
 
 **507.** Egy Kubernetes Deployment kívánt példányszámát növelik, de az új podok nem helyezhetők el a rendelkezésre álló worker node-okon. Mit kell elsőként a kívánt állapot és a tényleges futás különbségeként értékelni?
+- a. A registryben található tagek betűrendjét.
+- b. A kívánt példányszám automatikus törlését a definícióból.
+- c. **A podok erőforrásigényét, az elhelyezési feltételeket és a cluster rendelkezésre álló kapacitását.** **(helyes)**
+- d. A Service nevét, mert az önmagában fizikai kapacitást teremt.
 > **Helyes válasz:** A podok erőforrásigényét, az elhelyezési feltételeket és a cluster rendelkezésre álló kapacitását.
 
 **508.** Egy labor három, egymástól elkülönített operációsrendszer-környezetet szeretne futtatni egy rendelkezésre álló fizikai szerveren. Melyik kialakítást érdemes elsőként megvizsgálni?
@@ -2824,6 +2972,10 @@
 > **Helyes válasz:** Csak a szükséges adatkörre és műveletre vonatkozó jogosultságot.
 
 **513.** Egy workloadnál kötelező a meghatározott operációsrendszer-kontroll és egy megfelelőségi követelmény teljesítése. Egy PaaS-jelölt kevesebb üzemeltetési munkát ígér, de a szükséges kontroll támogatása még nem igazolt; egy VM-jelölt nagyobb kezelési feladatot jelent. Melyik döntés követi a tanult workload-alapú módszert?
+- a. A megfelelőségi követelményt figyelmen kívül hagyják, majd csak az árat hasonlítják össze.
+- b. A PaaS-t választják pusztán azért, mert kevesebb üzemeltetési munkát ígér.
+- c. A VM-et választják pusztán azért, mert az absztrakciós létrán alacsonyabb szinten áll.
+- d. **Először igazolják, mely jelöltek teljesítik a kötelező kontroll- és megfelelőségi feltételeket; az alkalmasakat ezután üzemeltetés és költség szerint mérlegelik.** **(helyes)**
 > **Helyes válasz:** Először igazolják, mely jelöltek teljesítik a kötelező kontroll- és megfelelőségi feltételeket; az alkalmasakat ezután üzemeltetés és költség szerint mérlegelik.
 
 **514.** Miért nem bizonyítja önmagában egy IaC-definíció megléte, hogy a környezet megfelelően működik?
@@ -2853,9 +3005,17 @@
 > **Helyes válasz:** Mert a készen tartott alkalmazási kapacitás és az aktiválási munka mértéke eltérhet.
 
 **522.** Egy regisztrációs szolgáltatás egészségellenőrzése csak a gép elérhetőségét vizsgálja. Az üzleti művelet hibás, a gép azonban válaszol. Mi következik ebből?
+- a. **Az ellenőrzés eredménye nem bizonyítja az üzleti funkció működését.** **(helyes)**
+- b. A válaszoló gép minden alkalmazásfunkciója biztosan megfelelő.
+- c. A hiba csak új zóna létrehozásával vizsgálható.
+- d. A load balancer automatikusan kijavítja az üzleti logikát.
 > **Helyes válasz:** Az ellenőrzés eredménye nem bizonyítja az üzleti funkció működését.
 
 **523.** Egy gazdátlan tesztkörnyezet hónapok óta költséget termel. Melyik kontrollkombináció kezelné legjobban a problémát?
+- a. Az erőforrás korlátlan megtartása
+- b. **Tulajdonosi tag, lejárati tag és szabályozott resource lifecycle** **(helyes)**
+- c. Teljes adminisztrátori hozzáférés minden felhasználónak
+- d. A költségriportok kikapcsolása
 > **Helyes válasz:** Tulajdonosi tag, lejárati tag és szabályozott resource lifecycle.
 
 **524.** Egy új cloud rendszerben MFA működik, de minden fejlesztő állandó adminisztrátor, a workloadok megosztott credentialt használnak, nincs Access Review, tagging, monitoring vagy életciklus-kezelés. Melyik értékelés helyes?
@@ -2867,6 +3027,10 @@
 > **Helyes válasz:** Igaz.
 
 **526.** Melyik művelet tartozik a horizontális kapacitásbővítéshez?
+- a. **A futtató példányok számának növelése** **(helyes)**
+- b. Egy példány memóriájának növelése
+- c. A guest OS frissítése
+- d. Egy példány nagyobb konfigurációra váltása
 > **Helyes válasz:** A futtató példányok számának növelése.
 
 **527.** Egy alkalmazás minden adatát object storage-ba helyeznék, de egy régi komponens közvetlen SMB-fájlútvonalat vár. Mi a legfontosabb döntési pont?
@@ -2879,12 +3043,24 @@
 > **Helyes válasz:** Operációs rendszer.
 
 **530.** Miért jelent az on-premises modell nagyobb közvetlen felelősséget?
+- a. A szolgáltató kezeli az összes alkalmazást
+- b. A kapacitás mindig automatikusan változik
+- c. Nincs szükség üzemeltetési csapatra
+- d. **A szervezet több technológiai réteget maga kezel** **(helyes)**
 > **Helyes válasz:** A szervezet több technológiai réteget maga kezel.
 
 **531.** Melyik állítás írja le helyesen a zonális és a zone-redundant erőforrás közötti különbséget?
+- a. A két fogalom teljesen azonos, kizárólag a szolgáltatók elnevezése tér el.
+- b. A zonális erőforrás globális, a zone-redundant erőforrás kizárólag regionális elérési ponttal rendelkezik.
+- c. **A zonális erőforrás egy konkrét Availability Zone-hoz kötődik, míg a zone-redundant szolgáltatás több zóna infrastruktúráját használhatja.** **(helyes)**
+- d. A zonális erőforrás több régióban, a zone-redundant erőforrás egyetlen adatközpontban működik.
 > **Helyes válasz:** A zonális erőforrás egy konkrét Availability Zone-hoz kötődik, míg a zone-redundant szolgáltatás több zóna infrastruktúráját használhatja.
 
 **532.** Egy szolgáltatás RPO-célja 30 perc. A helyreállítás során 20 percnyi adatvesztést állapítanak meg. Melyik következtetés helyes?
+- a. Az adatvesztési cél nem teljesült.
+- b. A mentési retention nem megfelelő.
+- c. A helyreállítási időcél is biztosan teljesült.
+- d. **Az adatvesztési cél teljesült.** **(helyes)**
 > **Helyes válasz:** Az adatvesztési cél teljesült.
 
 **533.** Melyik ACID-tulajdonság foglalkozik a párhuzamos tranzakciók kölcsönhatásával?
@@ -2911,6 +3087,10 @@
 > **Helyes válasz:** Hamis.
 
 **540.** Melyik fogalmi besorolás következetes a compute-modellek összehasonlításában?
+- a. Konténer: kapacitáskvóta; Kubernetes: runtime-verzió; serverless: zónaelhelyezés.
+- b. **Konténer: futtatási egység; Kubernetes: orkesztrációs platform; serverless: működési modell.** **(helyes)**
+- c. Konténer: fizikai gép; Kubernetes: guest OS; serverless: backupmodell.
+- d. Konténer: orkesztrációs platform; Kubernetes: image-formátum; serverless: tárolási réteg.
 > **Helyes válasz:** Konténer: futtatási egység; Kubernetes: orkesztrációs platform; serverless: működési modell.
 
 **541.** Egy workload folyamatosan nagyméretű állományokat olvas. Melyik mutatót kell kiemelten vizsgálni?
@@ -2956,6 +3136,10 @@
 > **Helyes válasz:** A kapacitás terheléshez igazítását.
 
 **555.** Egy ügyfélportál felhasználói a webes felületet használják; a rendelési adatokat az alkalmazás olvassa. Melyik közvetlen felhasználói kapcsolat indokolt?
+- a. Felhasználó → NAT Gateway.
+- b. **Felhasználó → webes belépési pont.** **(helyes)**
+- c. Felhasználó → minden subnet.
+- d. Felhasználó → adatbázis.
 > **Helyes válasz:** Felhasználó → webes belépési pont.
 
 **556.** Melyik fogalom jelöli a tervezett karbantartás során együtt újraindítható erőforrások csoportját?
@@ -2965,12 +3149,20 @@
 > **Helyes válasz:** A mezők, adattípusok és kapcsolatok szabályait.
 
 **558.** Melyik állítás írja le pontosan a CloudWatch és CloudTrail eltérő szerepét és határát?
+- a. Mindkettő ugyanazt az adatot gyűjti, csak más felületen.
+- b. A CloudTrail minden üzleti naplót kivált, a CloudWatch minden művelet szereplőjét rögzíti.
+- c. A CloudWatch-tünet és CloudTrail-esemény egybeesése önmagában gyökérok-bizonyíték.
+- d. **Működési adat és támogatott műveleti előzmény egészítheti ki egymást; a lefedettség konfigurációfüggő.** **(helyes)**
 > **Helyes válasz:** Működési adat és támogatott műveleti előzmény egészítheti ki egymást; a lefedettség konfigurációfüggő.
 
 **559.** Egy vállalat saját adatközpontját public cloud mentési szolgáltatással integrálja. Melyik működési irány jelenik meg?
 > **Helyes válasz:** Hybrid cloud.
 
 **560.** Egy Kubernetes-csapat külön logikai területre szeretné szervezni két projekt objektumait ugyanazon a clusteren belül. Melyik Kubernetes-fogalmat vizsgálja meg először?
+- a. Container digest
+- b. **Namespace** **(helyes)**
+- c. Snapshot
+- d. VM-image
 > **Helyes válasz:** Namespace.
 
 **561.** Egy webes rendszer többzónás, egészséges példányokkal és elegendő megmaradó kapacitással működik. Minden példány ugyanazt a hibás alkalmazásverziót futtatja. Melyik következtetés helyes?
@@ -2992,15 +3184,27 @@
 > **Helyes válasz:** A végrehajtást elindító eseményt vagy feltételt.
 
 **567.** Egy vállalat több Azure subscriptionre ugyanazt a régióhasználati szabályt szeretné alkalmazni. Melyik szint a legmegfelelőbb?
+- a. Availability Zone
+- b. **Management group** **(helyes)**
+- c. Egyetlen Azure resource
+- d. Egyetlen virtuális gép
 > **Helyes válasz:** Management group.
 
 **568.** Melyik meghatározás írja le legpontosabban a tárolási követelményprofilt?
+- a. **Az adatkör, elérési modell, teljesítmény, életciklus, védelem, integráció és költség összefoglalása** **(helyes)**
+- b. Kizárólag a maximális kapacitás megadása
+- c. A kiválasztott termék nevének rögzítése
+- d. A tárolt fájlok alfabetikus listája
 > **Helyes válasz:** Az adatkör, elérési modell, teljesítmény, életciklus, védelem, integráció és költség összefoglalása.
 
 **569.** Egy Azure-alkalmazás támogatott adatplatformját privát végponton keresztül érné el. A név publikus címre mutat, és a privát útvonal sincs igazolva. Mi a megfelelő ellenőrzési sorrend?
 > **Helyes válasz:** A várt privát névfeloldás, majd az útvonal és az engedélyezés ellenőrzése.
 
 **570.** Mit határoz meg elsősorban az útvonal?
+- a. A kérés titkosítását.
+- b. A célpéldány alkalmazásverzióját.
+- c. A felhasználó jogosultságát.
+- d. **A forgalom továbbításának irányát.** **(helyes)**
 > **Helyes válasz:** A forgalom továbbításának irányát.
 
 **571.** Egy SaaS-rendszerben az ügyfél hibás jogosultságot ad egy felhasználónak. Ki felel ezért a beállításért?
@@ -3037,15 +3241,27 @@
 > **Helyes válasz:** A jelentkezések megfelelő külső tartós tárolásban vannak.
 
 **582.** Egy alkalmazás új kódverzióját a meglévő futtatási környezetbe helyezik. Melyik művelet történt?
+- a. Fault Domain kialakítása
+- b. Guest OS-leállítás
+- c. **Alkalmazásdeployment** **(helyes)**
+- d. Vertikális skálázás
 > **Helyes válasz:** Alkalmazásdeployment.
 
 **583.** A teszt- és éles környezet fogyasztását szeretnéd elkülöníteni. Melyik megoldás támogatja ezt?
+- a. A naplózás egységes kikapcsolása.
+- b. **Következetes környezet- és tulajdonoscímkék.** **(helyes)**
+- c. Minden erőforrás azonos riasztási küszöbe.
+- d. A két környezet SLO-jának összevonása.
 > **Helyes válasz:** Következetes környezet- és tulajdonoscímkék.
 
 **584.** Egy új regisztrációról az értesítési és az analitikai szolgáltatásnak is külön kell tudnia. Melyik megoldás illik leginkább a két független reakcióhoz?
 > **Helyes válasz:** Pub/sub külön előfizetéssel a két szolgáltatásnak.
 
 **585.** Melyik következtetés helyes a konténeres csomagolásból?
+- a. A tartós adatkezelés többé nem szükséges.
+- b. A host karbantartása minden esetben megszűnik.
+- c. Az alkalmazás automatikusan Kubernetes-workloaddá válik.
+- d. **A hostingmodellt továbbra is ki kell választani.** **(helyes)**
 > **Helyes válasz:** A hostingmodellt továbbra is ki kell választani.
 
 **586.** Egy webalkalmazás podjai telepítés közben cserélődnek. A felhasználók elérését nem szeretnék az egyes podok változó címéhez kötni. Melyik megoldás illeszkedik a bemutatott modellhez?
@@ -3084,6 +3300,10 @@
 > **Helyes válasz:** Hamis.
 
 **597.** Egy rendszer webes API-ból és fájleseményre induló feldolgozásból áll. Az API több példány között kiszolgálható; a feldolgozás eredménye külső tárolásba kerül. Melyik terv követi a követelményalapú döntést?
+- a. A függvényjelölt miatt az API válaszidő- és runtime-követelményeit elhagyjuk.
+- b. Az eltérő compute-modellek megszüntetik a közös hozzáférési és adatfüggőségeket.
+- c. Mindkét rész ugyanazt a modellt kapja, kizárólag a közös adatforrás miatt.
+- d. **A két workload külön jelöltet kaphat; a hosting, állapot, integráció és teljes költség együtt ellenőrizendő.** **(helyes)**
 > **Helyes válasz:** A két workload külön jelöltet kaphat; a hosting, állapot, integráció és teljes költség együtt ellenőrizendő.
 
 **598.** Melyik állítás különíti el helyesen a relációs modellt, az SQL-t és a tranzakciót?
